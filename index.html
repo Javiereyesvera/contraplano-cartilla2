@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producir sin dejar a nadie fuera · Guía accesible</title>
+<meta name="description" content="Guía de accesibilidad para equipos audiovisuales. Proyecto Contraplano. Versión accesible tipo libro con audiodescripción de cada ilustración.">
+<style>
+/* VOICE: cálida, clara, de taller; la cartilla manda y la interfaz acompaña.
+   IDEA: un libro impreso sobre una mesa de proyección; las páginas se pasan como papel.
+   PICTURE: las páginas originales, idénticas, con texto real sobre las ilustraciones.
+   COLOUR and TYPE: negro, amarillo #f5d90a y azul #0572b7 de la cartilla; Poppins y Montserrat.
+   LAYOUT: barra superior, libro centrado que llena la pantalla, controles abajo. */
+@font-face{font-family:CM;src:url(fonts/m400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m600i.woff2) format("woff2");font-weight:600;font-style:italic;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CM;src:url(fonts/m800i.woff2) format("woff2");font-weight:800;font-style:italic;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CP;src:url(fonts/p400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CP;src:url(fonts/p500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CP;src:url(fonts/p600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CP;src:url(fonts/p700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:CP;src:url(fonts/p600i.woff2) format("woff2");font-weight:600;font-style:italic;font-display:block;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+
+:root{color-scheme:light dark;--bg:light-dark(#e9e6dd,#151515);--ink:light-dark(#111,#f2f2f2);--card:light-dark(#fff,#202020);--line:light-dark(#c9c4b6,#3a3a3a);--y:#f5d90a;--b:#0572b7;--focus:light-dark(#0057a8,#ffd400)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 CM,Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr,.sr-f:not(:focus){position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,select{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+<a class="skip sr-f" href="#libro">Saltar al libro</a>
+
+<style>
+.skip{position:fixed;top:8px;left:8px;z-index:100;background:var(--y);color:#111;padding:10px 16px;border-radius:8px;font-weight:700}
+.bar{background:#111;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(3vw,14px);line-height:1.25}
+.brand{margin:0;font:600 15px/1.2 CP,Poppins,sans-serif;display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:16px 0 0 var(--b);margin-right:18px;flex:none}
+.brand b{font-weight:700}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.views{display:flex;border:0;margin:0;padding:3px;background:#2a2a2a;border-radius:999px}
+.views input{position:absolute;opacity:0;width:1px;height:1px}
+.views label{display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;cursor:pointer;font:500 14px/1 CP,Poppins,sans-serif;color:#ddd}
+.views input:checked+label{background:var(--y);color:#111}
+.views input:focus-visible+label{outline:3px solid var(--y);outline-offset:2px}
+.tbtn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #555;background:transparent;color:#fff;cursor:pointer;font:500 14px/1 CP,Poppins,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.tbtn:hover{border-color:var(--y)}
+.tbtn[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+.tbtn:focus-visible{outline-color:var(--y)}
+.help{position:relative}
+.help summary{list-style:none}.help summary::-webkit-details-marker{display:none}
+.help[open] .hbox{position:absolute;right:0;top:52px;z-index:50;width:min(380px,92vw);background:#fff;color:#111;border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:15px}
+.hbox h2{font:700 17px/1.2 CP,Poppins,sans-serif;margin:0 0 8px}
+.hbox ul{margin:0;padding-left:18px}.hbox li{margin:6px 0}
+kbd{font:600 13px CM,sans-serif;border:1px solid #999;border-radius:5px;padding:1px 6px;background:#f3f3f3}
+</style>
+<header class="bar">
+  <h1 class="brand"><i aria-hidden="true"></i><span><b>Contraplano</b> · Producir sin dejar a nadie fuera</span></h1>
+  <div class="tools">
+    <fieldset class="views">
+      <legend class="sr">Forma de ver la cartilla</legend>
+      <input type="radio" name="view" id="v-book" value="book" checked><label for="v-book">Libro</label>
+      <input type="radio" name="view" id="v-cont" value="cont"><label for="v-cont">Continua</label>
+      <input type="radio" name="view" id="v-text" value="text"><label for="v-text">Solo texto</label>
+    </fieldset>
+    <button type="button" class="tbtn" id="listen" aria-pressed="false"><span aria-hidden="true">🔊</span> <span id="listen-l">Escuchar página</span></button>
+    <details class="help">
+      <summary class="tbtn">Ayuda</summary>
+      <div class="hbox">
+        <h2>Cómo usar esta cartilla</h2>
+        <ul>
+          <li>Pase las páginas con los botones <b>Anterior</b> y <b>Siguiente</b>, con las flechas <kbd>←</kbd> <kbd>→</kbd> del teclado o deslizando el dedo en el celular.</li>
+          <li>Cada ilustración tiene un botón negro y amarillo <b>AD</b> (audiodescripción). Al activarlo se abre la descripción de la imagen; puede leerla o escucharla. <kbd>Esc</kbd> la cierra.</li>
+          <li>Con lector de pantalla, el texto de cada página está en orden de lectura, con títulos y listas. Los botones AD aparecen justo donde está cada imagen.</li>
+          <li><b>Continua</b> muestra todas las páginas una tras otra. <b>Solo texto</b> muestra el contenido como texto adaptable, para ampliar con el zoom del navegador.</li>
+          <li>En la <b>lista rápida</b> (páginas 21 y 22) puede marcar cada casilla; quedan guardadas en este navegador.</li>
+          <li><b>Escuchar página</b> lee en voz alta el texto y las descripciones de las páginas abiertas.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+main{display:block;outline:none}
+.book{padding:18px 12px 8px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:28px;position:relative;margin:0 auto}
+.page{position:relative;width:min(100%,760px);aspect-ratio:4/5;container-type:inline-size;background:#fff;color:#111;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.page.dark{background:#111}
+.vis{position:absolute;inset:0}
+.vis img{display:block;width:100%;height:100%}
+.tl span{position:absolute;white-space:pre;line-height:1;font-kerning:none;font-variant-ligatures:none;font-synthesis:none;color:#000;user-select:text}
+.m400,.m500,.m600,.m700,.m500i,.m600i,.m800i{font-family:CM}
+.p400,.p500,.p600,.p700,.p600i{font-family:CP}
+.m400,.p400{font-weight:400}.m500,.p500,.m500i{font-weight:500}.m600,.p600,.m600i,.p600i{font-weight:600}.m700,.p700{font-weight:700}.m800i{font-weight:800}
+.m500i,.m600i,.m800i,.p600i{font-style:italic}
+.dark .tl span{color:#fff}
+.chk label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chk{list-style:none;margin:0;padding:0}
+.chk input{position:absolute;z-index:4;transform:translate(-50%,-50%);width:max(44px,9.4cqw);height:max(44px,8.2cqw);margin:0;appearance:none;-webkit-appearance:none;background:transparent no-repeat center/62% auto;border:0;border-radius:6px;cursor:pointer}
+.chk input:hover{background-color:rgba(5,114,183,.08)}
+.chk input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6' fill='none' stroke='%230572b7' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.chk input:focus-visible{outline:3px solid #0057a8;outline-offset:2px}
+.sem>:not(.fig):not(.chk){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+</style>
+<style>
+.ad{position:absolute;z-index:4;transform:translate(-50%,-50%);width:max(46px,7.4cqw);height:max(46px,7.4cqw);border-radius:50%;border:max(3px,.4cqw) solid #fff;background:#111;color:var(--y);box-shadow:0 0 0 2px #111,0 4px 12px rgba(0,0,0,.35);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .15s}
+.ad-i{font:700 max(15px,2.5cqw)/1 CP,Poppins,sans-serif;letter-spacing:.02em}
+.ad:hover,.ad[aria-expanded=true]{transform:translate(-50%,-50%) scale(1.08);background:var(--b);color:#fff}
+.ad:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+.ad-l{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;color:#fff;font:500 13px/1.3 CM,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.ad:hover .ad-l,.ad:focus-visible .ad-l{opacity:1}
+.desc{position:absolute;z-index:6;left:3%;right:3%;bottom:3%;max-height:84%;overflow:auto;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);font:400 16px/1.55 CM,Montserrat,sans-serif;animation:up .22s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.desc-t{margin:0 0 8px;font:600 17px/1.3 CP,Poppins,sans-serif;outline:none}
+.desc-t span{display:inline-block;background:#111;color:var(--y);font-size:12px;padding:4px 9px;border-radius:999px;margin:0 8px 4px 0;vertical-align:middle;letter-spacing:.02em}
+.desc-b{margin:0 0 12px;max-width:62ch}
+.desc-a{display:flex;flex-wrap:wrap;gap:10px}
+.desc-a button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #111;background:#fff;color:#111;font:600 15px/1 CP,Poppins,sans-serif;cursor:pointer}
+.desc-a .say{background:var(--y)}
+.desc-a .say[aria-pressed=true]{background:var(--b);color:#fff;border-color:var(--b)}
+.desc-a button:focus-visible{outline:3px solid #0057a8;outline-offset:2px}
+</style>
+
+<main id="libro" tabindex="-1">
+  <p class="sr" id="intro">Guía de 23 páginas. Use los botones Anterior y Siguiente, que están después del libro, o las flechas del teclado. Cada ilustración tiene un botón AD con su audiodescripción.</p>
+  <section class="book" aria-label="Guía Producir sin dejar a nadie fuera">
+    <div class="stage" id="stage">
+<article class="page dark" id="p-1" data-n="1" data-title="Portada" aria-label="Página 1 de 23"><div class="vis" aria-hidden="true"><img src="img/p01.webp" srcset="img/p01-s.webp 720w, img/p01.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" decoding="async"><div class="tl"><span class="m400" style="left:54.482%;top:48.758%;font-size:2.4414cqw;letter-spacing:0.1113cqw;color:#ffffff"> Guía de accesibilidad para</span><span class="m400" style="left:57.285%;top:51.727%;font-size:2.4414cqw;letter-spacing:0.1152cqw;color:#ffffff"> equipos audiovisuales</span><span class="p700" style="left:24.854%;top:13.490%;font-size:8.3408cqw;letter-spacing:0.3850cqw;color:#ffffff">PRODUCIR SIN </span><span class="p700" style="left:37.959%;top:20.912%;font-size:8.3408cqw;letter-spacing:0.3654cqw;color:#ffffff">DEJAR A </span><span class="p700" style="left:28.779%;top:28.326%;font-size:8.3408cqw;letter-spacing:0.3795cqw;color:#ffffff">NADIE FUERA</span></div></div><div class="sem"><h2>Producir sin dejar a nadie fuera</h2>
+<p>Guía de accesibilidad para equipos audiovisuales</p>
+<div class="fig"><button type="button" class="ad" id="b-1" aria-expanded="false" aria-controls="d-1" style="left:clamp(29px,87.89%,calc(100% - 29px));top:clamp(29px,88.28%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Un equipo de rodaje diverso"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Un equipo de rodaje diverso</span></button><div class="desc" id="d-1" role="region" aria-labelledby="t-1" hidden><p class="desc-t" id="t-1" tabindex="-1"><span>Audiodescripción</span> Un equipo de rodaje diverso</p><p class="desc-b">Ilustración de portada. Un reflector, arriba a la izquierda, lanza un haz de luz que divide la página en un triángulo negro y otro amarillo oliva; en el piso, un círculo de luz amarilla. Dentro de la luz trabaja un equipo de rodaje: una persona en silla de ruedas, con audífonos azules y chaqueta azul, levanta con los dos brazos una caña con micrófono de ambiente sobre la escena. Detrás, un hombre con gafas oscuras y suéter amarillo, de pie, apoya su bastón blanco. En primer plano, un hombre con suéter azul y una prótesis en la pierna está sentado en una silla baja y mira por el visor de una cámara sobre trípode. A la derecha, más pequeña, una mujer de cola de caballo y chaqueta azul aplaude o hace señas animada. Arriba, en grandes letras blancas: Producir sin dejar a nadie fuera.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-2" data-n="2" data-title="De dónde sale esta guía" aria-label="Página 2 de 23"><div class="vis" aria-hidden="true"><img src="img/p02.webp" srcset="img/p02-s.webp 720w, img/p02.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.712%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.908%;top:91.845%;font-size:3.5137cqw;letter-spacing:0.0773cqw">página 01</span><span class="p700" style="left:10.479%;top:11.435%;font-size:8.3408cqw;letter-spacing:-0.1932cqw">DE DÓNDE SALE </span><span class="p700" style="left:10.479%;top:20.029%;font-size:8.3408cqw;letter-spacing:-0.1856cqw">ESTA GUÍA</span><span class="m400" style="left:11.006%;top:35.812%;font-size:2.4414cqw;letter-spacing:0.1132cqw">En los talleres de Contraplano participaron 11 personas con </span><span class="m400" style="left:11.006%;top:39.562%;font-size:2.4414cqw;letter-spacing:0.1116cqw">discapacidad: </span><span class="m600" style="left:30.762%;top:39.562%;font-size:2.4414cqw;letter-spacing:0.2245cqw">3 con ceguera total</span><span class="m400" style="left:59.404%;top:39.562%;font-size:2.4414cqw;letter-spacing:0.0610cqw">, </span><span class="m600" style="left:61.523%;top:39.562%;font-size:2.4414cqw;letter-spacing:0.1922cqw">3 con discapacidad </span><span class="m600" style="left:11.006%;top:43.312%;font-size:2.4414cqw;letter-spacing:0.1019cqw">auditiva</span><span class="m400" style="left:22.100%;top:43.312%;font-size:2.4414cqw;letter-spacing:0.0610cqw">, </span><span class="m600" style="left:23.799%;top:43.312%;font-size:2.4414cqw;letter-spacing:0.1530cqw">4 con movilidad reducida</span><span class="m400" style="left:59.609%;top:43.312%;font-size:2.4414cqw;letter-spacing:0.1807cqw"> y </span><span class="m600" style="left:63.184%;top:43.312%;font-size:2.4414cqw;letter-spacing:0.1664cqw">1 que se comunica </span><span class="m600" style="left:11.006%;top:47.062%;font-size:2.4414cqw;letter-spacing:0.1108cqw">con undispositivo.</span><span class="m400" style="left:11.006%;top:52.297%;font-size:2.4414cqw;letter-spacing:0.3689cqw">Sus entrevistas y la observación de los talleres se </span><span class="m400" style="left:11.006%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.0997cqw">contrastaron </span><span class="m400" style="left:30.947%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.0854cqw">con </span><span class="m400" style="left:38.750%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.1078cqw">investigación </span><span class="m400" style="left:59.424%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.0960cqw">sobre </span><span class="m400" style="left:69.727%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.1048cqw">producción </span><span class="m400" style="left:87.822%;top:56.047%;font-size:2.4414cqw;letter-spacing:0.0635cqw">y </span><span class="m400" style="left:11.006%;top:59.797%;font-size:2.4414cqw;letter-spacing:0.1639cqw">exhibición accesibles. El resultado son recomendaciones </span><span class="m400" style="left:11.006%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.0737cqw">para </span><span class="m400" style="left:20.508%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.0909cqw">dos </span><span class="m400" style="left:28.867%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.1055cqw">momentos: </span><span class="m400" style="left:47.607%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.1046cqw">cuando </span><span class="m400" style="left:61.260%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.0903cqw">una </span><span class="m400" style="left:69.971%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.1068cqw">persona </span><span class="m400" style="left:84.365%;top:63.547%;font-size:2.4414cqw;letter-spacing:0.0854cqw">con </span><span class="m400" style="left:11.006%;top:67.297%;font-size:2.4414cqw;letter-spacing:0.1104cqw">discapacidad </span><span class="m600" style="left:29.404%;top:67.297%;font-size:2.4414cqw;letter-spacing:0.1095cqw">trabaja en tu equipo</span><span class="m400" style="left:57.344%;top:67.297%;font-size:2.4414cqw;letter-spacing:0.0798cqw"> y </span><span class="m600" style="left:60.312%;top:67.297%;font-size:2.4414cqw;letter-spacing:0.1073cqw">cuando ve tu obra.</span><span class="m400" style="left:11.006%;top:75.523%;font-size:2.4414cqw;letter-spacing:0.1392cqw">Son hallazgos exploratorios: describen estas experiencias, </span><span class="m400" style="left:11.006%;top:79.273%;font-size:2.4414cqw;letter-spacing:0.2209cqw">no a todas las personas condiscapacidad. Úsalos como </span><span class="m400" style="left:11.006%;top:83.023%;font-size:2.4414cqw;letter-spacing:0.1185cqw">punto de partida y ajústalos con cada persona.</span></div></div><div class="sem"><h2>De dónde sale esta guía</h2>
+<p>En los talleres de Contraplano participaron 11 personas con discapacidad: <strong>3 con ceguera total</strong>, <strong>3 con discapacidad auditiva</strong>, <strong>4 con movilidad reducida</strong> y <strong>1 que se comunica con un dispositivo.</strong></p>
+<p>Sus entrevistas y la observación de los talleres se contrastaron con investigación sobre producción y exhibición accesibles. El resultado son recomendaciones para dos momentos: cuando una persona con discapacidad <strong>trabaja en tu equipo</strong> y <strong>cuando ve tu obra.</strong></p>
+<p>Son hallazgos exploratorios: describen estas experiencias, no a todas las personas con discapacidad. Úsalos como punto de partida y ajústalos con cada persona.</p></div></article>
+<article class="page" id="p-3" data-n="3" data-title="Participantes: ceguera y movilidad reducida" aria-label="Página 3 de 23"><div class="vis" aria-hidden="true"><img src="img/p03.webp" srcset="img/p03-s.webp 720w, img/p03.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" decoding="async"><div class="tl"><span class="p500" style="left:21.602%;top:64.391%;font-size:3.5156cqw;letter-spacing:0.1587cqw">MOVILIDAD </span><span class="p500" style="left:22.480%;top:68.141%;font-size:3.5156cqw;letter-spacing:0.1547cqw">REDUCIDA</span><span class="p500" style="left:56.504%;top:31.687%;font-size:3.5156cqw;letter-spacing:0.1653cqw">CEGUERA - VISIÓN </span><span class="p500" style="left:64.326%;top:35.438%;font-size:3.5156cqw;letter-spacing:0.1564cqw">REDUCIDA </span></div></div><div class="sem"><h3>Ceguera - visión reducida</h3>
+<div class="fig"><button type="button" class="ad" id="b-3a" aria-expanded="false" aria-controls="d-3a" style="left:clamp(29px,63.48%,calc(100% - 29px));top:clamp(29px,45.70%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Tres personas con ceguera o baja visión"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Tres personas con ceguera o baja visión</span></button><div class="desc" id="d-3a" role="region" aria-labelledby="t-3a" hidden><p class="desc-t" id="t-3a" tabindex="-1"><span>Audiodescripción</span> Tres personas con ceguera o baja visión</p><p class="desc-b">Dentro de un círculo azul, tres personas de pie, una al lado de la otra. Una mujer afrodescendiente de cabello rizado con overol amarillo y gafas oscuras; una mujer de cabello negro largo con vestido negro, gafas oscuras y bastón blanco; y un hombre con gafas oscuras y chaqueta azul que también usa bastón blanco. Del círculo sale una línea azul que lo conecta con el siguiente grupo, como en un mapa de participantes.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div>
+<h3>Movilidad reducida</h3>
+<div class="fig"><button type="button" class="ad" id="b-3b" aria-expanded="false" aria-controls="d-3b" style="left:clamp(29px,83.98%,calc(100% - 29px));top:clamp(29px,67.97%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Personas con movilidad reducida"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Personas con movilidad reducida</span></button><div class="desc" id="d-3b" role="region" aria-labelledby="t-3b" hidden><p class="desc-t" id="t-3b" tabindex="-1"><span>Audiodescripción</span> Personas con movilidad reducida</p><p class="desc-b">Dentro de un círculo azul, un grupo de personas con movilidad reducida: una mujer en silla de ruedas que lee una hoja, una mujer con vestido amarillo de pie, un hombre de suéter azul que camina con muletas y una persona de talla baja con ropa amarilla. Una línea azul une este círculo con el de las personas con ceguera.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-4" data-n="4" data-title="Participantes: discapacidad auditiva y comunicación con un dispositivo" aria-label="Página 4 de 23"><div class="vis" aria-hidden="true"><img src="img/p04.webp" srcset="img/p04-s.webp 720w, img/p04.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="p500" style="left:60.020%;top:33.984%;font-size:3.5156cqw;letter-spacing:0.1620cqw">DISCAPACIDAD </span><span class="p500" style="left:65.488%;top:37.734%;font-size:3.5156cqw;letter-spacing:0.1545cqw">AUDITIVA</span><span class="p500" style="left:10.537%;top:66.883%;font-size:3.5156cqw;letter-spacing:0.1635cqw">COMUNICACIÓN  </span><span class="p500" style="left:6.123%;top:70.633%;font-size:3.5156cqw;letter-spacing:0.1660cqw">CON UN DISPOSITIVO</span></div></div><div class="sem"><h3>Discapacidad auditiva</h3>
+<div class="fig"><button type="button" class="ad" id="b-4a" aria-expanded="false" aria-controls="d-4a" style="left:clamp(29px,70.31%,calc(100% - 29px));top:clamp(29px,46.88%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Personas sordas conversando en señas"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Personas sordas conversando en señas</span></button><div class="desc" id="d-4a" role="region" aria-labelledby="t-4a" hidden><p class="desc-t" id="t-4a" tabindex="-1"><span>Audiodescripción</span> Personas sordas conversando en señas</p><p class="desc-b">Dentro de un círculo azul, tres personas de pie conversan. A la izquierda, una mujer de cola de caballo con chaqueta azul mueve las manos frente al pecho haciendo señas; frente a ella, un hombre con camisa amarilla y otro con chaqueta azul la miran con atención. Una línea azul baja desde este círculo hacia el siguiente.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div>
+<h3>Comunicación con un dispositivo</h3>
+<div class="fig"><button type="button" class="ad" id="b-4b" aria-expanded="false" aria-controls="d-4b" style="left:clamp(29px,29.30%,calc(100% - 29px));top:clamp(29px,60.16%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Joven con dispositivo de comunicación"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Joven con dispositivo de comunicación</span></button><div class="desc" id="d-4b" role="region" aria-labelledby="t-4b" hidden><p class="desc-t" id="t-4b" tabindex="-1"><span>Audiodescripción</span> Joven con dispositivo de comunicación</p><p class="desc-b">Dentro de un círculo azul, un joven de cabello negro sonríe sentado en una silla de ruedas con apoyacabezas y arnés en el pecho. Frente a él, sobre una bandeja, tiene un comunicador: una pantalla con pictogramas de colores y una tableta, que usa para expresar sus mensajes.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-5" data-n="5" data-title="Cuatro principios antes de empezar" aria-label="Página 5 de 23"><div class="vis" aria-hidden="true"><img src="img/p05.webp" srcset="img/p05-s.webp 720w, img/p05.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.195%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0780cqw">página 02</span><span class="p700" style="left:10.742%;top:18.133%;font-size:6.3477cqw;letter-spacing:-0.1326cqw">CUATRO</span><span class="p700" style="left:10.742%;top:24.461%;font-size:6.3477cqw;letter-spacing:-0.1445cqw">PRINCIPIOS </span><span class="p700" style="left:10.742%;top:30.789%;font-size:6.3477cqw;letter-spacing:-0.1490cqw">ANTES DE EMPEZAR</span><span class="m600" style="left:14.482%;top:44.859%;font-size:5.8594cqw;letter-spacing:0.0039cqw;color:#ffffff">1</span><span class="m600" style="left:35.479%;top:45.539%;font-size:2.4414cqw;letter-spacing:0.1135cqw">La persona es tu interlocutora principal. </span><span class="m400" style="left:36.523%;top:49.938%;font-size:2.4414cqw;letter-spacing:0.1396cqw">Pregúntale a ella, no a su </span><span class="m400" style="left:36.523%;top:53.688%;font-size:2.4414cqw;letter-spacing:0.1056cqw">acompañante.</span><span class="m600" style="left:12.900%;top:61.195%;font-size:5.8594cqw;letter-spacing:-0.0020cqw;color:#ffffff">2</span><span class="m600" style="left:34.482%;top:62.016%;font-size:2.4414cqw;letter-spacing:0.1126cqw">Pregunta, no deduzcas.</span><span class="m400" style="left:35.527%;top:66.414%;font-size:2.4414cqw;letter-spacing:0.1479cqw">Los apoyos que alguien necesita </span><span class="m400" style="left:35.527%;top:70.164%;font-size:2.4414cqw;letter-spacing:0.1977cqw">no se leen en un diagnóstico ni </span><span class="m400" style="left:35.527%;top:73.914%;font-size:2.4414cqw;letter-spacing:0.1117cqw">en su apariencia.</span></div></div><div class="sem"><h2>Cuatro principios antes de empezar</h2>
+<ol>
+<li><strong>La persona es tu interlocutora principal.</strong> Pregúntale a ella, no a su acompañante.</li>
+<li><strong>Pregunta, no deduzcas.</strong> Los apoyos que alguien necesita no se leen en un diagnóstico ni en su apariencia.</li>
+</ol></div></article>
+<article class="page" id="p-6" data-n="6" data-title="Cuatro principios (continuación)" aria-label="Página 6 de 23"><div class="vis" aria-hidden="true"><img src="img/p06.webp" srcset="img/p06-s.webp 720w, img/p06.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:13.125%;top:28.531%;font-size:5.8594cqw;letter-spacing:-0.0020cqw;color:#ffffff">3</span><span class="m600" style="left:35.166%;top:29.211%;font-size:2.4414cqw;letter-spacing:0.1003cqw">Percibir, </span><span class="m600" style="left:49.922%;top:29.211%;font-size:2.4414cqw;letter-spacing:0.1064cqw">comprender, </span><span class="m600" style="left:70.781%;top:29.211%;font-size:2.4414cqw;letter-spacing:0.1052cqw">expresarse </span><span class="m600" style="left:88.926%;top:29.211%;font-size:2.4414cqw;letter-spacing:0.0610cqw">y </span><span class="m600" style="left:35.166%;top:32.961%;font-size:2.4414cqw;letter-spacing:0.1147cqw">moverse son cosas distintas. </span><span class="m400" style="left:36.211%;top:38.312%;font-size:2.4414cqw;letter-spacing:0.1352cqw">Una dificultad en una  no </span><span class="m400" style="left:36.211%;top:42.062%;font-size:2.4414cqw;letter-spacing:0.1107cqw">dice nada de las otras.</span><span class="m600" style="left:12.461%;top:54.672%;font-size:5.8594cqw;letter-spacing:0.0059cqw;color:#ffffff">4</span><span class="m600" style="left:34.658%;top:55.492%;font-size:2.4414cqw;letter-spacing:0.1168cqw">Las necesidades se combinan.</span><span class="m400" style="left:35.703%;top:59.891%;font-size:2.4414cqw;letter-spacing:0.2436cqw">Una misma persona puede ser </span><span class="m400" style="left:35.703%;top:63.641%;font-size:2.4414cqw;letter-spacing:0.3776cqw">ciega, usar silla de ruedas y </span><span class="m400" style="left:35.703%;top:67.391%;font-size:2.4414cqw;letter-spacing:0.1144cqw">comunicarse con un dispositivo.</span></div></div><div class="sem"><ol start="3">
+<li><strong>Percibir, comprender, expresarse y moverse son cosas distintas.</strong> Una dificultad en una no dice nada de las otras.</li>
+<li><strong>Las necesidades se combinan.</strong> Una misma persona puede ser ciega, usar silla de ruedas y comunicarse con un dispositivo.</li>
+</ol></div></article>
+<article class="page" id="p-7" data-n="7" data-title="Preproducción" aria-label="Página 7 de 23"><div class="vis" aria-hidden="true"><img src="img/p07.webp" srcset="img/p07-s.webp 720w, img/p07.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.782%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.234%;top:91.923%;font-size:3.5137cqw;letter-spacing:0.0737cqw">página 03</span><span class="p700" style="left:10.869%;top:16.086%;font-size:6.3477cqw;letter-spacing:-0.1459cqw">PREPRODUCCIÓN</span><span class="m400" style="left:11.367%;top:72.766%;font-size:2.4414cqw;letter-spacing:0.1178cqw">La accesibilidad que no se planea no se cumple.</span><span class="m600" style="left:11.367%;top:78.000%;font-size:2.4414cqw;letter-spacing:0.1095cqw">Presúpuestala. </span><span class="m400" style="left:34.062%;top:78.000%;font-size:2.4414cqw;letter-spacing:0.2280cqw">Incluye intérpretes, audio descripción, </span><span class="m400" style="left:11.367%;top:81.750%;font-size:2.4414cqw;letter-spacing:0.1313cqw">subtitulado, transporte y ajustes en el presupuesto y en el </span><span class="m400" style="left:11.367%;top:85.500%;font-size:2.4414cqw;letter-spacing:0.1099cqw">cronograma desde el inicio.</span></div></div><div class="sem"><h2>Preproducción</h2>
+<div class="fig"><button type="button" class="ad" id="b-7" aria-expanded="false" aria-controls="d-7" style="left:clamp(29px,87.89%,calc(100% - 29px));top:clamp(29px,23.83%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Una reunión de preproducción"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Una reunión de preproducción</span></button><div class="desc" id="d-7" role="region" aria-labelledby="t-7" hidden><p class="desc-t" id="t-7" tabindex="-1"><span>Audiodescripción</span> Una reunión de preproducción</p><p class="desc-b">Dentro de un recuadro, una mesa de trabajo de madera en una oficina. En la pared hay un tablero con dibujos de storyboard. A la izquierda, una mujer de cola de caballo con chaqueta amarilla y un audífono en la oreja consulta su celular. En el centro, de pie, un hombre de suéter azul hace señas con las manos. A la derecha, una mujer afrodescendiente de cabello afro y gafas oscuras lee con los dedos una línea braille conectada a un computador portátil.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div>
+<p>La accesibilidad que no se planea no se cumple.</p>
+<p><strong>Presupuéstala.</strong> Incluye intérpretes, audio descripción, subtitulado, transporte y ajustes en el presupuesto y en el cronograma desde el inicio.</p></div></article>
+<article class="page" id="p-8" data-n="8" data-title="Preproducción (continuación)" aria-label="Página 8 de 23"><div class="vis" aria-hidden="true"><img src="img/p08.webp" srcset="img/p08-s.webp 720w, img/p08.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:10.801%;top:16.820%;font-size:2.4414cqw;letter-spacing:0.1050cqw">Nombra un responsable. </span><span class="m400" style="left:44.883%;top:16.820%;font-size:2.4414cqw;letter-spacing:0.1082cqw">Una persona del equipo coordina </span><span class="m400" style="left:10.801%;top:20.570%;font-size:2.4414cqw;letter-spacing:0.1115cqw">los ajustes y hace seguimiento. No le traslades esa carga al </span><span class="m400" style="left:10.801%;top:24.320%;font-size:2.4414cqw;letter-spacing:0.1093cqw">participante.</span><span class="m600" style="left:10.801%;top:29.555%;font-size:2.4414cqw;letter-spacing:0.1283cqw">Asigna roles por interés. </span><span class="m400" style="left:45.400%;top:29.555%;font-size:2.4414cqw;letter-spacing:0.1299cqw">Pregunta qué quiere hacer cada </span><span class="m400" style="left:10.801%;top:33.305%;font-size:2.4414cqw;letter-spacing:0.1229cqw">persona: guin, dirección, cámara, montaje, producción. </span><span class="m600" style="left:85.264%;top:33.305%;font-size:2.4414cqw;letter-spacing:0.0822cqw">No </span><span class="m600" style="left:10.801%;top:37.055%;font-size:2.4414cqw;letter-spacing:0.1189cqw">asignes ni descartes funciones por su discapacidad.</span></div></div><div class="sem"><p><strong>Nombra un responsable.</strong> Una persona del equipo coordina los ajustes y hace seguimiento. No le traslades esa carga al participante.</p>
+<p><strong>Asigna roles por interés.</strong> Pregunta qué quiere hacer cada persona: guion, dirección, cámara, montaje, producción. <strong>No asignes ni descartes funciones por su discapacidad.</strong></p>
+<div class="fig"><button type="button" class="ad" id="b-8" aria-expanded="false" aria-controls="d-8" style="left:clamp(29px,15.62%,calc(100% - 29px));top:clamp(29px,50.00%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Storyboard en una tableta"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Storyboard en una tableta</span></button><div class="desc" id="d-8" role="region" aria-labelledby="t-8" hidden><p class="desc-t" id="t-8" tabindex="-1"><span>Audiodescripción</span> Storyboard en una tableta</p><p class="desc-b">Una joven de cabello largo y negro, con pañoleta y suéter amarillos, sentada a una mesa, dibuja con un lápiz digital en una tableta que dice Storyboard. A su lado, un hombre con chaqueta azul la acompaña sentado y mira con interés lo que ella hace, sin quitarle el lápiz: ella decide.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-9" data-n="9" data-title="Rodaje" aria-label="Página 9 de 23"><div class="vis" aria-hidden="true"><img src="img/p09.webp" srcset="img/p09-s.webp 720w, img/p09.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.576%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1131cqw">Contraplano</span><span class="m600i" style="left:75.000%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0770cqw">página 04</span><span class="m600" style="left:10.967%;top:74.531%;font-size:2.4414cqw;letter-spacing:0.1136cqw">Recorridos libres. </span><span class="m400" style="left:35.674%;top:74.531%;font-size:2.4414cqw;letter-spacing:0.1181cqw">Organiza cables, equipos y escenografía </span><span class="m400" style="left:10.967%;top:78.281%;font-size:2.4414cqw;letter-spacing:0.1634cqw">para dejar paso. Revisa de nuevo cada vez que cambie el </span><span class="m400" style="left:10.967%;top:82.031%;font-size:2.4414cqw;letter-spacing:0.1162cqw">set y avisa cualquier obstrucción con su alternativa.</span><span class="p700" style="left:11.016%;top:16.062%;font-size:6.3477cqw;letter-spacing:-0.1329cqw">RODAJE</span></div></div><div class="sem"><h2>Rodaje</h2>
+<div class="fig"><button type="button" class="ad" id="b-9" aria-expanded="false" aria-controls="d-9" style="left:clamp(29px,68.36%,calc(100% - 29px));top:clamp(29px,19.53%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Plano de un set con ruta libre"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Plano de un set con ruta libre</span></button><div class="desc" id="d-9" role="region" aria-labelledby="t-9" hidden><p class="desc-t" id="t-9" tabindex="-1"><span>Audiodescripción</span> Plano de un set con ruta libre</p><p class="desc-b">Una vista en perspectiva de un set de grabación. Una franja diagonal marcada con flechas y símbolos de silla de ruedas en el piso señala la ruta de circulación libre; abajo a la izquierda hay una rampa y un letrero azul de accesibilidad. Los cables y equipos quedan a los lados: una grúa de cámara, reflectores, una cámara sobre trípode. En el área iluminada del set, una mujer con bastón sostiene una caña de micrófono, una persona de talla baja con ropa amarilla, un hombre de suéter azul con una hoja y, al centro, una mujer de azul que da indicaciones levantando las manos. Al fondo, un hombre con gafas oscuras trabaja en un escritorio con su portátil. Abajo, una persona en silla de ruedas sostiene la claqueta junto a la cámara, y frente al escenario hay una tarima amarilla marcada LSC con dos letreros de Intérprete LSC, donde se ubican las intérpretes de lengua de señas.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div>
+<p><strong>Recorridos libres.</strong> Organiza cables, equipos y escenografía para dejar paso. Revisa de nuevo cada vez que cambie el set y avisa cualquier obstrucción con su alternativa.</p></div></article>
+<article class="page" id="p-10" data-n="10" data-title="Rodaje (continuación)" aria-label="Página 10 de 23"><div class="vis" aria-hidden="true"><img src="img/p10.webp" srcset="img/p10-s.webp 720w, img/p10.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.035%;top:26.859%;font-size:2.4414cqw;letter-spacing:0.2387cqw">Jornadas con pausas. </span><span class="m400" style="left:45.039%;top:26.859%;font-size:2.4414cqw;letter-spacing:0.2420cqw">Prevée descansos, cambios de </span><span class="m400" style="left:11.035%;top:30.609%;font-size:2.4414cqw;letter-spacing:0.1135cqw">postura y tiempos de desplazamiento. </span><span class="m600" style="left:11.035%;top:35.844%;font-size:2.4414cqw;letter-spacing:0.1362cqw">Equipos al alcance.</span><span class="m400" style="left:37.764%;top:35.844%;font-size:2.4414cqw;letter-spacing:0.1472cqw"> Revisa altura, peso y forma de operar </span><span class="m400" style="left:11.035%;top:39.594%;font-size:2.4414cqw;letter-spacing:0.2893cqw">cámaras, soportes y controles. Acuerda accesorios o </span><span class="m400" style="left:11.035%;top:43.344%;font-size:2.4414cqw;letter-spacing:0.1164cqw">colaboración sin sacar a la persona de las decisiones.</span><span class="m600" style="left:11.035%;top:48.578%;font-size:2.4414cqw;letter-spacing:0.1941cqw">Turnos que esperan. </span><span class="m400" style="left:42.168%;top:48.578%;font-size:2.4414cqw;letter-spacing:0.2114cqw">No cierres una decisión mientras </span><span class="m400" style="left:11.035%;top:52.328%;font-size:2.4414cqw;letter-spacing:0.1467cqw">alguien prepara su mensaje en un comunicador. Acuerda </span><span class="m400" style="left:11.035%;top:56.078%;font-size:2.4414cqw;letter-spacing:0.1140cqw">señales para pedir y conservar el turno.</span><span class="m600" style="left:11.035%;top:61.312%;font-size:2.4414cqw;letter-spacing:0.1250cqw">Intérprete integrado.</span><span class="m400" style="left:40.244%;top:61.312%;font-size:2.4414cqw;letter-spacing:0.1791cqw"> Acuerda su ubicación, visibilidad y </span><span class="m400" style="left:11.035%;top:65.062%;font-size:2.4414cqw;letter-spacing:0.1618cqw">tiempos. La comunicación va dirigida a la persona sorda, </span><span class="m400" style="left:11.035%;top:68.812%;font-size:2.4414cqw;letter-spacing:0.1064cqw">no al intérprete.</span></div></div><div class="sem"><p><strong>Jornadas con pausas.</strong> Prevé descansos, cambios de postura y tiempos de desplazamiento.</p>
+<p><strong>Equipos al alcance.</strong> Revisa altura, peso y forma de operar cámaras, soportes y controles. Acuerda accesorios o colaboración sin sacar a la persona de las decisiones.</p>
+<p><strong>Turnos que esperan.</strong> No cierres una decisión mientras alguien prepara su mensaje en un comunicador. Acuerda señales para pedir y conservar el turno.</p>
+<p><strong>Intérprete integrado.</strong> Acuerda su ubicación, visibilidad y tiempos. La comunicación va dirigida a la persona sorda, no al intérprete.</p></div></article>
+<article class="page" id="p-11" data-n="11" data-title="Rodaje (continuación)" aria-label="Página 11 de 23"><div class="vis" aria-hidden="true"><img src="img/p11.webp" srcset="img/p11-s.webp 720w, img/p11.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.006%;top:20.016%;font-size:2.4414cqw;letter-spacing:0.1149cqw">Señales visuales. </span><span class="m400" style="left:34.814%;top:20.016%;font-size:2.4414cqw;letter-spacing:0.1151cqw">Acción, corte y cambios de plan también </span><span class="m400" style="left:11.006%;top:23.766%;font-size:2.4414cqw;letter-spacing:0.1161cqw">se comunican de forma visible. </span><span class="m600" style="left:11.006%;top:29.000%;font-size:2.4414cqw;letter-spacing:0.1278cqw">Describir sin decidir. </span><span class="m400" style="left:40.537%;top:29.000%;font-size:2.4414cqw;letter-spacing:0.1372cqw">Si una persona ciega dirige o graba, </span><span class="m400" style="left:11.006%;top:32.750%;font-size:2.4414cqw;letter-spacing:0.1019cqw">acuerda quién le describe encuadre, luz y composición. Las </span><span class="m400" style="left:11.006%;top:36.500%;font-size:2.4414cqw;letter-spacing:0.1165cqw">decisiones sobre la toma siguen siendo suyas. </span><span class="m600" style="left:11.006%;top:41.734%;font-size:2.4414cqw;letter-spacing:0.1379cqw">Escenas en LSC. </span><span class="m400" style="left:34.316%;top:41.734%;font-size:2.4414cqw;letter-spacing:0.1361cqw">Coordina guion, actuación, cámara, luz y </span><span class="m400" style="left:11.006%;top:45.484%;font-size:2.4414cqw;letter-spacing:0.1230cqw">montaje con personas que dominen la lengua, para que el </span><span class="m400" style="left:11.006%;top:49.234%;font-size:2.4414cqw;letter-spacing:0.1154cqw">encuadre no corte las señas.</span></div></div><div class="sem"><p><strong>Señales visuales.</strong> Acción, corte y cambios de plan también se comunican de forma visible.</p>
+<p><strong>Describir sin decidir.</strong> Si una persona ciega dirige o graba, acuerda quién le describe encuadre, luz y composición. Las decisiones sobre la toma siguen siendo suyas.</p>
+<p><strong>Escenas en LSC.</strong> Coordina guion, actuación, cámara, luz y montaje con personas que dominen la lengua, para que el encuadre no corte las señas.</p>
+<div class="fig"><button type="button" class="ad" id="b-11" aria-expanded="false" aria-controls="d-11" style="left:clamp(29px,11.72%,calc(100% - 29px));top:clamp(29px,54.69%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Reunión con señales visuales"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Reunión con señales visuales</span></button><div class="desc" id="d-11" role="region" aria-labelledby="t-11" hidden><p class="desc-t" id="t-11" tabindex="-1"><span>Audiodescripción</span> Reunión con señales visuales</p><p class="desc-b">Sobre una mancha amarilla, cuatro personas en una reunión de trabajo alrededor de una mesa con papeles y un micrófono. A la izquierda, un hombre con chaqueta azul y un audífono en la oreja; a su lado, una mujer con gafas y suéter amarillo en silla de ruedas, con un bastón apoyado. De pie, una mujer con blusa azul explica con las manos, haciendo señas. A la derecha, un hombre afrodescendiente con gafas oscuras y chaqueta amarilla lee en un dispositivo braille sobre la mesa.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-12" data-n="12" data-title="Posproducción" aria-label="Página 12 de 23"><div class="vis" aria-hidden="true"><img src="img/p12.webp" srcset="img/p12-s.webp 720w, img/p12.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.586%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1131cqw">Contraplano</span><span class="m600i" style="left:75.342%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0772cqw">página 05</span><span class="p700" style="left:10.820%;top:16.508%;font-size:6.3477cqw;letter-spacing:-0.1468cqw">POSPRODUCCIÓN</span><span class="m600" style="left:11.133%;top:31.352%;font-size:2.4414cqw;letter-spacing:0.1271cqw">Software accesible. </span><span class="m400" style="left:39.102%;top:31.352%;font-size:2.4414cqw;letter-spacing:0.1539cqw">Verifica que las funciones de edición </span><span class="m400" style="left:11.133%;top:35.102%;font-size:2.4414cqw;letter-spacing:0.1557cqw">que se van a usar operen conteclado y lector de pantalla. </span><span class="m400" style="left:11.133%;top:38.852%;font-size:2.4414cqw;letter-spacing:0.2646cqw">Muchos editores tienen botones sin etiqueta y líneas </span><span class="m400" style="left:11.133%;top:42.602%;font-size:2.4414cqw;letter-spacing:0.1119cqw">detiempo puramente visuales.</span><span class="m600" style="left:11.133%;top:47.836%;font-size:2.4414cqw;letter-spacing:0.1561cqw">Alternativas al timeline. </span><span class="m400" style="left:46.230%;top:47.836%;font-size:2.4414cqw;letter-spacing:0.1420cqw">Transcripciones y descripciones </span><span class="m400" style="left:11.133%;top:51.586%;font-size:2.4414cqw;letter-spacing:0.1671cqw">de cada plano ayudan alocalizar fragmentos y puntos de </span><span class="m400" style="left:11.133%;top:55.336%;font-size:2.4414cqw;letter-spacing:0.1139cqw">corte sin depender de miniaturas.</span><span class="m600" style="left:11.133%;top:60.570%;font-size:2.4414cqw;letter-spacing:0.1684cqw">Sonido revisable sin oír. </span><span class="m400" style="left:46.367%;top:60.570%;font-size:2.4414cqw;letter-spacing:0.1395cqw">Transcripciones sincronizadas e </span><span class="m400" style="left:11.133%;top:64.320%;font-size:2.4414cqw;letter-spacing:0.1444cqw">indicadores visuales permiten auna persona sorda revisar </span><span class="m400" style="left:11.133%;top:68.070%;font-size:2.4414cqw;letter-spacing:0.1145cqw">claridad de voces, ruido, mezcla y sincronía.</span></div></div><div class="sem"><h2>Posproducción</h2>
+<p><strong>Software accesible.</strong> Verifica que las funciones de edición que se van a usar operen con teclado y lector de pantalla. Muchos editores tienen botones sin etiqueta y líneas de tiempo puramente visuales.</p>
+<p><strong>Alternativas al timeline.</strong> Transcripciones y descripciones de cada plano ayudan a localizar fragmentos y puntos de corte sin depender de miniaturas.</p>
+<p><strong>Sonido revisable sin oír.</strong> Transcripciones sincronizadas e indicadores visuales permiten a una persona sorda revisar claridad de voces, ruido, mezcla y sincronía.</p></div></article>
+<article class="page" id="p-13" data-n="13" data-title="Posproducción (continuación)" aria-label="Página 13 de 23"><div class="vis" aria-hidden="true"><img src="img/p13.webp" srcset="img/p13-s.webp 720w, img/p13.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.084%;top:22.391%;font-size:2.4414cqw;letter-spacing:0.2032cqw">Delegar sin ceder la autoría.</span><span class="m400" style="left:52.295%;top:22.391%;font-size:2.4414cqw;letter-spacing:0.2457cqw"> Si una tarea la hace otra </span><span class="m400" style="left:11.084%;top:26.141%;font-size:2.4414cqw;letter-spacing:0.1953cqw">persona, acuerda cómo el autor o la autora expresa sus </span><span class="m400" style="left:11.084%;top:29.891%;font-size:2.4414cqw;letter-spacing:0.1146cqw">criterios, revisa el resultado y decide. </span><span class="m600" style="left:11.084%;top:35.125%;font-size:2.4414cqw;letter-spacing:0.1301cqw">Formación accesible.</span><span class="m400" style="left:40.361%;top:35.125%;font-size:2.4414cqw;letter-spacing:0.1537cqw"> Explica con instrucciones verbales, </span><span class="m400" style="left:11.084%;top:38.875%;font-size:2.4414cqw;letter-spacing:0.1191cqw">práctica guiada y materiales consultables. Da tiempo para </span><span class="m400" style="left:11.084%;top:42.625%;font-size:2.4414cqw;letter-spacing:0.1106cqw">aprender la herramienta. </span></div></div><div class="sem"><p><strong>Delegar sin ceder la autoría.</strong> Si una tarea la hace otra persona, acuerda cómo el autor o la autora expresa sus criterios, revisa el resultado y decide.</p>
+<p><strong>Formación accesible.</strong> Explica con instrucciones verbales, práctica guiada y materiales consultables. Da tiempo para aprender la herramienta.</p>
+<div class="fig"><button type="button" class="ad" id="b-13" aria-expanded="false" aria-controls="d-13" style="left:clamp(29px,11.72%,calc(100% - 29px));top:clamp(29px,50.00%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Un equipo aprende a grabar"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Un equipo aprende a grabar</span></button><div class="desc" id="d-13" role="region" aria-labelledby="t-13" hidden><p class="desc-t" id="t-13" tabindex="-1"><span>Audiodescripción</span> Un equipo aprende a grabar</p><p class="desc-b">Sobre una mancha amarilla, un set de práctica. Una mujer en silla de ruedas, con suéter amarillo, maneja una cámara sobre trípode. Una persona de talla baja, con gorro amarillo, está de pie sobre una caja negra para alcanzar la altura de la escena. Un hombre de suéter azul con prótesis en una pierna se apoya en muletas, y una mujer con chaqueta azul le explica algo con las manos. A la derecha, una luz de estudio con difusor.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-14" data-n="14" data-title="Versiones accesibles de la obra: audiodescripción" aria-label="Página 14 de 23"><div class="vis" aria-hidden="true"><img src="img/p14.webp" srcset="img/p14-s.webp 720w, img/p14.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.469%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.078%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0778cqw">página 06</span><span class="m600" style="left:11.074%;top:42.547%;font-size:2.9297cqw;letter-spacing:0.1341cqw">Audiodescripción</span><span class="m400" style="left:11.074%;top:48.094%;font-size:2.4414cqw;letter-spacing:0.1514cqw">Planéala desde el guion y el montaje: identifica acciones, </span><span class="m400" style="left:11.074%;top:51.844%;font-size:2.4414cqw;letter-spacing:0.2500cqw">personajes, espacios, textos en pantalla y cambios de </span><span class="m400" style="left:11.074%;top:55.594%;font-size:2.4414cqw;letter-spacing:0.1159cqw">escena que necesitan descripción.</span><span class="m400" style="left:11.074%;top:60.828%;font-size:2.4414cqw;letter-spacing:0.1821cqw">Deja espacio para describir sin pisar diálogos ni sonidos </span><span class="m400" style="left:11.074%;top:64.578%;font-size:2.4414cqw;letter-spacing:0.1111cqw">importantes.</span><span class="m400" style="left:11.074%;top:69.812%;font-size:2.4414cqw;letter-spacing:0.1983cqw">Describe también atmósferas y emociones. Entender la </span><span class="m400" style="left:11.074%;top:73.562%;font-size:2.4414cqw;letter-spacing:0.1166cqw">trama no es lo mismo que vivir la película.</span><span class="m400" style="left:11.074%;top:78.797%;font-size:2.4414cqw;letter-spacing:0.2590cqw">Cuida el ritmo, la dicción y el equilibrio con música y </span><span class="m400" style="left:11.074%;top:82.547%;font-size:2.4414cqw;letter-spacing:0.1004cqw">efectos.</span><span class="p700" style="left:10.908%;top:16.062%;font-size:6.3477cqw;letter-spacing:-0.0570cqw">VERSIONES </span><span class="p700" style="left:10.908%;top:22.391%;font-size:6.3477cqw;letter-spacing:-0.0572cqw">ACCESIBLES </span><span class="p700" style="left:10.908%;top:28.719%;font-size:6.3477cqw;letter-spacing:-0.0566cqw">DE LA OBRA</span></div></div><div class="sem"><h2>Versiones accesibles de la obra</h2>
+<h3>Audiodescripción</h3>
+<p>Planéala desde el guion y el montaje: identifica acciones, personajes, espacios, textos en pantalla y cambios de escena que necesitan descripción.</p>
+<p>Deja espacio para describir sin pisar diálogos ni sonidos importantes.</p>
+<p>Describe también atmósferas y emociones. Entender la trama no es lo mismo que vivir la película.</p>
+<p>Cuida el ritmo, la dicción y el equilibrio con música y efectos.</p></div></article>
+<article class="page" id="p-15" data-n="15" data-title="Subtitulado" aria-label="Página 15 de 23"><div class="vis" aria-hidden="true"><img src="img/p15.webp" srcset="img/p15-s.webp 720w, img/p15.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.035%;top:17.508%;font-size:2.9297cqw;letter-spacing:0.1335cqw">Subtitulado</span><span class="m400" style="left:11.035%;top:23.055%;font-size:2.4414cqw;letter-spacing:0.1188cqw">Indica quién habla cuando no se ve en la imagen.</span><span class="m400" style="left:11.035%;top:28.289%;font-size:2.4414cqw;letter-spacing:0.2247cqw">Incluye los sonidos con función narrativa o emocional: </span><span class="m400" style="left:11.035%;top:32.039%;font-size:2.4414cqw;letter-spacing:0.1359cqw">música, efectos, tono de voz. Una etiqueta genérica como </span><span class="m400" style="left:11.035%;top:35.789%;font-size:2.4414cqw;letter-spacing:0.1145cqw">“música” puede no ser suficiente.</span><span class="m400" style="left:10.957%;top:71.461%;font-size:2.4414cqw;letter-spacing:0.1157cqw">No partas las líneas entre palabras que van juntas.</span><span class="m400" style="left:10.957%;top:76.695%;font-size:2.4414cqw;letter-spacing:0.1424cqw">Revisa exactitud, tiempos, tamaño, contraste y ubicación. </span><span class="m400" style="left:10.957%;top:80.445%;font-size:2.4414cqw;letter-spacing:0.1199cqw">Los subtítulos no deben tapar aquien habla en LSC.</span></div></div><div class="sem"><h3>Subtitulado</h3>
+<p>Indica quién habla cuando no se ve en la imagen.</p>
+<p>Incluye los sonidos con función narrativa o emocional: música, efectos, tono de voz. Una etiqueta genérica como “música” puede no ser suficiente.</p>
+<div class="fig"><button type="button" class="ad" id="b-15" aria-expanded="false" aria-controls="d-15" style="left:clamp(29px,74.22%,calc(100% - 29px));top:clamp(29px,48.44%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Trabajo de subtitulado"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Trabajo de subtitulado</span></button><div class="desc" id="d-15" role="region" aria-labelledby="t-15" hidden><p class="desc-t" id="t-15" tabindex="-1"><span>Audiodescripción</span> Trabajo de subtitulado</p><p class="desc-b">Una mujer afrodescendiente de cabello recogido, con overol amarillo, sentada, sostiene un equipo y conversa. A su lado, un hombre de suéter azul con prótesis en la pierna está sentado frente a una cámara sobre trípode y una mesa con equipos de edición; en la pared, una pantalla muestra cuadros de storyboard. Revisan juntos el material.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div>
+<p>No partas las líneas entre palabras que van juntas.</p>
+<p>Revisa exactitud, tiempos, tamaño, contraste y ubicación. Los subtítulos no deben tapar a quien habla en LSC.</p></div></article>
+<article class="page" id="p-16" data-n="16" data-title="Antes de estrenar" aria-label="Página 16 de 23"><div class="vis" aria-hidden="true"><img src="img/p16.webp" srcset="img/p16-s.webp 720w, img/p16.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.035%;top:17.508%;font-size:2.9297cqw;letter-spacing:0.1331cqw">Antes de estrenar</span><span class="m400" style="left:11.035%;top:23.055%;font-size:2.4414cqw;letter-spacing:0.2443cqw">prueba cada versión en los equipos y la sala reales de </span><span class="m400" style="left:11.035%;top:26.805%;font-size:2.4414cqw;letter-spacing:0.2297cqw">exhibición, y anuncia qué apoyos tiene la obra y cómo </span><span class="m400" style="left:11.035%;top:30.555%;font-size:2.4414cqw;letter-spacing:0.1072cqw">activarlos.</span></div></div><div class="sem"><h3>Antes de estrenar</h3>
+<p>prueba cada versión en los equipos y la sala reales de exhibición, y anuncia qué apoyos tiene la obra y cómo activarlos.</p>
+<div class="fig"><button type="button" class="ad" id="b-16" aria-expanded="false" aria-controls="d-16" style="left:clamp(29px,12.70%,calc(100% - 29px));top:clamp(29px,46.88%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Prueba en la sala real"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Prueba en la sala real</span></button><div class="desc" id="d-16" role="region" aria-labelledby="t-16" hidden><p class="desc-t" id="t-16" tabindex="-1"><span>Audiodescripción</span> Prueba en la sala real</p><p class="desc-b">Un set de grabación sobre una mancha amarilla suave. A la izquierda, una cámara sobre trípode y un reflector de luz. Al fondo, un letrero con el símbolo de accesibilidad. En el centro, una joven de piel morena, en silla de ruedas, sostiene una claqueta en una mano y una tableta en la otra. Detrás de ella, un hombre con gafas oscuras trabaja en un escritorio frente a un portátil. A la derecha, un hombre de cabello rizado, de pie, sostiene un dispositivo de comunicación y gesticula, como explicando algo al grupo.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-17" data-n="17" data-title="Exhibición y cineforos" aria-label="Página 17 de 23"><div class="vis" aria-hidden="true"><img src="img/p17.webp" srcset="img/p17-s.webp 720w, img/p17.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.127%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0755cqw">página 07</span><span class="p700" style="left:10.303%;top:17.625%;font-size:6.3477cqw;letter-spacing:-0.0585cqw">EXHIBICIÓN Y </span><span class="p700" style="left:10.303%;top:23.945%;font-size:6.3477cqw;letter-spacing:-0.0578cqw">CINEFOROS </span><span class="m600" style="left:11.035%;top:34.406%;font-size:2.9297cqw;letter-spacing:0.1323cqw">El recorrido completo</span><span class="m400" style="left:11.035%;top:39.953%;font-size:2.4414cqw;letter-spacing:0.1238cqw">Llegada, entrada, circulación, ubicación en la sala, baños y </span><span class="m400" style="left:11.035%;top:43.703%;font-size:2.4414cqw;letter-spacing:0.1158cqw">salida,también en emergencias.</span></div></div><div class="sem"><h2>Exhibición y cineforos</h2>
+<h3>El recorrido completo</h3>
+<p>Llegada, entrada, circulación, ubicación en la sala, baños y salida, también en emergencias.</p>
+<div class="fig"><button type="button" class="ad" id="b-17" aria-expanded="false" aria-controls="d-17" style="left:clamp(29px,87.89%,calc(100% - 29px));top:clamp(29px,47.66%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Plano del recorrido en el cine"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Plano del recorrido en el cine</span></button><div class="desc" id="d-17" role="region" aria-labelledby="t-17" hidden><p class="desc-t" id="t-17" tabindex="-1"><span>Audiodescripción</span> Plano del recorrido en el cine</p><p class="desc-b">Un plano en perspectiva, dentro de un recuadro, del recorrido completo de un cine. A la izquierda, la llegada y entrada, con puertas de vidrio, un hombre de azul y un letrero de accesibilidad; por el camino avanza una mujer con overol amarillo y bastón blanco. Cerca está la puerta del baño. En el centro, la sala de cine: una pantalla amarilla, filas de butacas con público y una persona de pie al frente. Abajo, una zona de espera. A la derecha, la salida de emergencia con letrero de accesibilidad, una persona en silla de ruedas que se dirige hacia ella, y más allá la salida.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-18" data-n="18" data-title="Exhibición y cineforos (continuación)" aria-label="Página 18 de 23"><div class="vis" aria-hidden="true"><img src="img/p18.webp" srcset="img/p18-s.webp 720w, img/p18.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:10.957%;top:14.547%;font-size:2.9297cqw;letter-spacing:0.1408cqw">Ubicaciones con buen visionado</span><span class="m400" style="left:10.957%;top:20.094%;font-size:2.4414cqw;letter-spacing:0.1331cqw">Entrar a la sala no basta: los espacios accesibles no deben </span><span class="m400" style="left:10.957%;top:23.844%;font-size:2.4414cqw;letter-spacing:0.1101cqw">quedar solo en la primera fila.</span><span class="m600" style="left:10.957%;top:28.766%;font-size:2.9297cqw;letter-spacing:0.1187cqw">Juntos </span><span class="m400" style="left:10.957%;top:34.312%;font-size:2.4414cqw;letter-spacing:0.1506cqw">Permite ver la función al lado de la familia, la pareja o los </span><span class="m400" style="left:10.957%;top:38.062%;font-size:2.4414cqw;letter-spacing:0.1068cqw">amigos. </span><span class="m600" style="left:10.957%;top:42.984%;font-size:2.9297cqw;letter-spacing:0.1678cqw">Información previa concreta </span><span class="m400" style="left:59.883%;top:43.297%;font-size:2.4414cqw;letter-spacing:0.1666cqw">Publica cómo son las </span><span class="m400" style="left:10.957%;top:47.047%;font-size:2.4414cqw;letter-spacing:0.1167cqw">entradas, recorridos, estacionamientos y servicios, y ofrece </span><span class="m400" style="left:10.957%;top:50.797%;font-size:2.4414cqw;letter-spacing:0.1121cqw">un canal para pedir apoyos por texto, no solo por teléfono.</span></div></div><div class="sem"><h3>Ubicaciones con buen visionado</h3>
+<p>Entrar a la sala no basta: los espacios accesibles no deben quedar solo en la primera fila.</p>
+<h3>Juntos</h3>
+<p>Permite ver la función al lado de la familia, la pareja o los amigos.</p>
+<h3>Información previa concreta</h3>
+<p>Publica cómo son las entradas, recorridos, estacionamientos y servicios, y ofrece un canal para pedir apoyos por texto, no solo por teléfono.</p>
+<div class="fig"><button type="button" class="ad" id="b-18" aria-expanded="false" aria-controls="d-18" style="left:clamp(29px,17.58%,calc(100% - 29px));top:clamp(29px,60.94%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Público diverso en la sala"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Público diverso en la sala</span></button><div class="desc" id="d-18" role="region" aria-labelledby="t-18" hidden><p class="desc-t" id="t-18" tabindex="-1"><span>Audiodescripción</span> Público diverso en la sala</p><p class="desc-b">Una sala de cine oscura, con butacas grises. En la pantalla, a la derecha, se ve una imagen de fuego naranja y, en una esquina, un pequeño recuadro con una intérprete de lengua de señas. En la fila, sin estar relegada al frente, una mujer en silla de ruedas con suéter amarillo sostiene palomitas; a su lado, un hombre con gafas oscuras, audífonos de audiodescripción y bastón blanco; detrás y al lado, un grupo de amigos, entre ellos una persona de baja estatura con bastón. Disfrutan la función juntos.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-19" data-n="19" data-title="Exhibición y cineforos (continuación)" aria-label="Página 19 de 23"><div class="vis" aria-hidden="true"><img src="img/p19.webp" srcset="img/p19-s.webp 720w, img/p19.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m600" style="left:11.084%;top:27.906%;font-size:2.9297cqw;letter-spacing:0.1278cqw">Personal preparado </span><span class="m400" style="left:11.084%;top:33.453%;font-size:2.4414cqw;letter-spacing:0.2627cqw">Que se dirija a la persona, pregunte antes de ayudar, </span><span class="m400" style="left:11.084%;top:37.203%;font-size:2.4414cqw;letter-spacing:0.2347cqw">espere a quetermine su mensaje y no tome el silencio </span><span class="m400" style="left:11.084%;top:40.953%;font-size:2.4414cqw;letter-spacing:0.1094cqw">como un sí.</span><span class="m600" style="left:11.084%;top:45.875%;font-size:2.9297cqw;letter-spacing:0.2135cqw">Cineforos con tiempo </span><span class="m400" style="left:49.814%;top:46.188%;font-size:2.4414cqw;letter-spacing:0.2005cqw">Turnos claros y tiempo para </span><span class="m400" style="left:11.084%;top:49.938%;font-size:2.4414cqw;letter-spacing:0.2445cqw">preparar preguntas. La rapidez no debe decidir quién </span><span class="m400" style="left:11.084%;top:53.688%;font-size:2.4414cqw;letter-spacing:0.1013cqw">habla.</span></div></div><div class="sem"><h3>Personal preparado</h3>
+<p>Que se dirija a la persona, pregunte antes de ayudar, espere a que termine su mensaje y no tome el silencio como un sí.</p>
+<h3>Cineforos con tiempo</h3>
+<p>Turnos claros y tiempo para preparar preguntas. La rapidez no debe decidir quién habla.</p></div></article>
+<article class="page" id="p-20" data-n="20" data-title="Cómo escribir un lineamiento de accesibilidad" aria-label="Página 20 de 23"><div class="vis" aria-hidden="true"><img src="img/p20.webp" srcset="img/p20-s.webp 720w, img/p20.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:74.951%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0778cqw">página 08</span><span class="p700" style="left:11.133%;top:18.148%;font-size:5.3711cqw;letter-spacing:-0.0504cqw">CÓMO ESCRIBIR UN </span><span class="p700" style="left:11.133%;top:24.484%;font-size:5.3711cqw;letter-spacing:-0.0497cqw">LINEAMIENTO DE </span><span class="p700" style="left:11.133%;top:30.812%;font-size:5.3711cqw;letter-spacing:-0.0495cqw">ACCESIBILIDAD</span><span class="p700" style="left:15.967%;top:51.031%;font-size:3.0273cqw;letter-spacing:0.0606cqw;color:#ffffff">PARTE</span><span class="p700" style="left:53.008%;top:51.102%;font-size:3.0273cqw;letter-spacing:0.0640cqw;color:#ffffff">EJEMPLO</span><span class="p700" style="left:16.211%;top:58.125%;font-size:1.9531cqw;letter-spacing:0.0419cqw">BARRERA</span><span class="p700" style="left:17.256%;top:64.719%;font-size:1.9531cqw;letter-spacing:0.0395cqw">APOYO</span><span class="p700" style="left:17.715%;top:71.023%;font-size:1.9531cqw;letter-spacing:0.0391cqw">ETAPA</span><span class="p700" style="left:13.799%;top:77.984%;font-size:1.9531cqw;letter-spacing:0.0446cqw">RESPONSABLE</span><span class="p700" style="left:13.623%;top:84.500%;font-size:1.9531cqw;letter-spacing:0.0449cqw">VERIFICACIÓN</span><span class="m400" style="left:32.773%;top:58.055%;font-size:1.7578cqw;letter-spacing:0.0856cqw">Los cables del set bloquean el paso de una silla de ruedas</span><span class="m400" style="left:32.773%;top:64.750%;font-size:1.7578cqw;letter-spacing:0.0837cqw">Ruta de circulación libre y señalizada</span><span class="m400" style="left:32.773%;top:70.922%;font-size:1.7578cqw;letter-spacing:0.0852cqw">Rodaje, cada vez que cambia la disposición del set</span><span class="m400" style="left:33.086%;top:77.891%;font-size:1.7578cqw;letter-spacing:0.0789cqw">Asistente de producción</span><span class="m400" style="left:32.764%;top:84.328%;font-size:1.7578cqw;letter-spacing:0.0820cqw">Recorrido de la ruta antes de reiniciar la grabación</span><span class="m400" style="left:10.928%;top:39.719%;font-size:2.4414cqw;letter-spacing:0.1529cqw">Cada decisión de accesibilidad debe poder comprobarse. </span><span class="m400" style="left:10.928%;top:43.469%;font-size:2.4414cqw;letter-spacing:0.1135cqw">Escríbela con cinco partes: </span></div></div><div class="sem"><h2>Cómo escribir un lineamiento de accesibilidad</h2>
+<p>Cada decisión de accesibilidad debe poder comprobarse. Escríbela con cinco partes:</p>
+<table>
+<thead><tr><th scope="col">Parte</th><th scope="col">Ejemplo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Barrera</th><td>Los cables del set bloquean el paso de una silla de ruedas</td></tr>
+<tr><th scope="row">Apoyo</th><td>Ruta de circulación libre y señalizada</td></tr>
+<tr><th scope="row">Etapa</th><td>Rodaje, cada vez que cambia la disposición del set</td></tr>
+<tr><th scope="row">Responsable</th><td>Asistente de producción</td></tr>
+<tr><th scope="row">Verificación</th><td>Recorrido de la ruta antes de reiniciar la grabación</td></tr>
+</tbody>
+</table></div></article>
+<article class="page" id="p-21" data-n="21" data-title="Lista rápida para tu próxima producción" aria-label="Página 21 de 23"><div class="vis" aria-hidden="true"><img src="img/p21.webp" srcset="img/p21-s.webp 720w, img/p21.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m500i" style="left:5.430%;top:92.758%;font-size:1.7568cqw;letter-spacing:0.1140cqw">Contraplano</span><span class="m600i" style="left:75.039%;top:91.900%;font-size:3.5137cqw;letter-spacing:0.0778cqw">página 09</span><span class="p700" style="left:11.133%;top:18.148%;font-size:5.3711cqw;letter-spacing:-0.0505cqw">LISTA RÁPIDA PARA </span><span class="p700" style="left:11.133%;top:24.484%;font-size:5.3711cqw;letter-spacing:-0.0487cqw">TU PRÓXIMA </span><span class="p700" style="left:11.133%;top:30.812%;font-size:5.3711cqw;letter-spacing:-0.0479cqw">PRODUCCIÓN</span><span class="m400" style="left:31.416%;top:48.281%;font-size:2.4414cqw;letter-spacing:0.1142cqw">La accesibilidad tiene presupuesto, </span><span class="m400" style="left:31.416%;top:52.031%;font-size:2.4414cqw;letter-spacing:0.1160cqw">tiempos y un responsable.</span><span class="m400" style="left:31.602%;top:58.789%;font-size:2.4414cqw;letter-spacing:0.1163cqw">Cada persona escogió su rol y acordó sus </span><span class="m400" style="left:31.602%;top:62.539%;font-size:2.4414cqw;letter-spacing:0.0935cqw">apoyos.</span><span class="m400" style="left:31.416%;top:68.953%;font-size:2.4414cqw;letter-spacing:0.1131cqw">Los documentos de trabajo funcionan </span><span class="m400" style="left:31.416%;top:72.703%;font-size:2.4414cqw;letter-spacing:0.1142cqw">con lector de pantalla.</span><span class="m400" style="left:31.602%;top:79.641%;font-size:2.4414cqw;letter-spacing:0.1146cqw">Las locaciones y recorridos se revisaron, y </span><span class="m400" style="left:31.602%;top:83.391%;font-size:2.4414cqw;letter-spacing:0.1163cqw">se revisan cuando el set cambia.</span></div></div><div class="sem"><h2>Lista rápida para tu próxima producción</h2>
+<p>Puede marcar cada casilla; la lista se guarda en este navegador.</p>
+<ul class="chk" aria-label="Lista rápida"><li><input type="checkbox" id="c1" style="left:25.59%;top:50.78%"><label for="c1">La accesibilidad tiene presupuesto, tiempos y un responsable.</label></li><li><input type="checkbox" id="c2" style="left:25.59%;top:61.25%"><label for="c2">Cada persona escogió su rol y acordó sus apoyos.</label></li><li><input type="checkbox" id="c3" style="left:25.59%;top:71.72%"><label for="c3">Los documentos de trabajo funcionan con lector de pantalla.</label></li><li><input type="checkbox" id="c4" style="left:25.59%;top:82.11%"><label for="c4">Las locaciones y recorridos se revisaron, y se revisan cuando el set cambia.</label></li></ul>
+<div class="fig"><button type="button" class="ad" id="b-21" aria-expanded="false" aria-controls="d-21" style="left:clamp(29px,19.53%,calc(100% - 29px));top:clamp(29px,42.58%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Hombre ciego que marca la lista"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Hombre ciego que marca la lista</span></button><div class="desc" id="d-21" role="region" aria-labelledby="t-21" hidden><p class="desc-t" id="t-21" tabindex="-1"><span>Audiodescripción</span> Hombre ciego que marca la lista</p><p class="desc-b">Desde el borde izquierdo de la página asoma un hombre de piel morena, con cabello rizado corto, gafas oscuras y suéter azul. Con una mano sostiene su bastón blanco y con la otra toca la primera casilla de la lista, como si fuera a marcarla.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page" id="p-22" data-n="22" data-title="Lista rápida (continuación)" aria-label="Página 22 de 23"><div class="vis" aria-hidden="true"><img src="img/p22.webp" srcset="img/p22-s.webp 720w, img/p22.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m400" style="left:32.158%;top:29.969%;font-size:2.4414cqw;letter-spacing:0.1143cqw">Hay intérprete de LSC donde se necesita.</span><span class="m400" style="left:32.334%;top:40.477%;font-size:2.4414cqw;letter-spacing:0.1178cqw">Las reuniones dan tiempo y turno a quien </span><span class="m400" style="left:32.334%;top:44.227%;font-size:2.4414cqw;letter-spacing:0.1144cqw">se comunica con un dispositivo.</span><span class="m400" style="left:32.158%;top:50.641%;font-size:2.4414cqw;letter-spacing:0.1135cqw">La obra tiene audiodescripción y </span><span class="m400" style="left:32.158%;top:54.391%;font-size:2.4414cqw;letter-spacing:0.1165cqw">subtítulos completos, probados en la sala.</span><span class="m400" style="left:32.334%;top:61.336%;font-size:2.4414cqw;letter-spacing:0.1168cqw">El público sabe antes de llegar qué </span><span class="m400" style="left:32.334%;top:65.086%;font-size:2.4414cqw;letter-spacing:0.1123cqw">apoyos hay y cómo pedirlos.</span></div></div><div class="sem"><ul class="chk" aria-label="Lista rápida"><li><input type="checkbox" id="c5" style="left:26.37%;top:32.50%"><label for="c5">Hay intérprete de LSC donde se necesita.</label></li><li><input type="checkbox" id="c6" style="left:26.37%;top:42.97%"><label for="c6">Las reuniones dan tiempo y turno a quien se comunica con un dispositivo.</label></li><li><input type="checkbox" id="c7" style="left:26.37%;top:53.52%"><label for="c7">La obra tiene audiodescripción y subtítulos completos, probados en la sala.</label></li><li><input type="checkbox" id="c8" style="left:26.37%;top:63.91%"><label for="c8">El público sabe antes de llegar qué apoyos hay y cómo pedirlos.</label></li></ul>
+<div class="fig"><button type="button" class="ad" id="b-22" aria-expanded="false" aria-controls="d-22" style="left:clamp(29px,10.74%,calc(100% - 29px));top:clamp(29px,50.78%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Mujer que asoma desde abajo"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Mujer que asoma desde abajo</span></button><div class="desc" id="d-22" role="region" aria-labelledby="t-22" hidden><p class="desc-t" id="t-22" tabindex="-1"><span>Audiodescripción</span> Mujer que asoma desde abajo</p><p class="desc-b">Desde la esquina inferior izquierda se asoma una mujer de cabello negro, con blusa amarilla y un implante auditivo amarillo en la oreja. Mira hacia la lista con una sonrisa tranquila.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+<article class="page dark" id="p-23" data-n="23" data-title="Contraportada y créditos" aria-label="Página 23 de 23"><div class="vis" aria-hidden="true"><img src="img/p23.webp" srcset="img/p23-s.webp 720w, img/p23.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="" width="1280" height="1600" loading=lazy decoding="async"><div class="tl"><span class="m400" style="left:9.600%;top:26.297%;font-size:2.9297cqw;letter-spacing:0.1386cqw;color:#ffffff"> Una producción accesible no es una producción </span><span class="m400" style="left:11.543%;top:30.203%;font-size:2.9297cqw;letter-spacing:0.1401cqw;color:#ffffff">más lenta, es una producción mejor planeada.</span><span class="m700" style="left:29.150%;top:35.469%;font-size:3.1250cqw;letter-spacing:0.1324cqw;color:#ffffff">Proyecto Contraplano</span><span class="m400" style="left:13.340%;top:40.984%;font-size:2.9297cqw;letter-spacing:0.1384cqw;color:#ffffff"> Una Cali audiovisual, accesible e incluyente</span><span class="m400" style="left:31.738%;top:46.375%;font-size:2.9297cqw;letter-spacing:0.1304cqw;color:#ffffff">Universidad del Valle </span><span class="m400" style="left:18.955%;top:51.766%;font-size:2.9297cqw;letter-spacing:0.1351cqw;color:#ffffff">Universidad Autónoma de Occidente </span><span class="m400" style="left:34.531%;top:57.156%;font-size:2.9297cqw;letter-spacing:0.1316cqw;color:#ffffff">Fundación MEEM </span><span class="m400" style="left:18.857%;top:62.547%;font-size:2.9297cqw;letter-spacing:0.1386cqw;color:#ffffff">Festival Internacional de Cine de Cali </span><span class="m400" style="left:30.781%;top:67.938%;font-size:2.9297cqw;letter-spacing:0.1366cqw;color:#ffffff">Fundación Cine Social </span><span class="m400" style="left:40.371%;top:73.328%;font-size:2.9297cqw;letter-spacing:0.1262cqw;color:#ffffff">FECOLDIS</span></div></div><div class="sem"><p>Una producción accesible no es una producción más lenta, es una producción mejor planeada.</p>
+<p><strong>Proyecto Contraplano</strong></p>
+<p>Una Cali audiovisual, accesible e incluyente</p>
+<ul>
+<li>Universidad del Valle</li><li>Universidad Autónoma de Occidente</li><li>Fundación MEEM</li>
+<li>Festival Internacional de Cine de Cali</li><li>Fundación Cine Social</li><li>FECOLDIS</li>
+</ul>
+<div class="fig"><button type="button" class="ad" id="b-23" aria-expanded="false" aria-controls="d-23" style="left:clamp(29px,74.22%,calc(100% - 29px));top:clamp(29px,84.38%,calc(100% - 29px))" aria-label="AD, audiodescripción de la ilustración: Contraportada con logos"><span class="ad-i" aria-hidden="true">AD</span><span class="ad-l">Audiodescripción: Contraportada con logos</span></button><div class="desc" id="d-23" role="region" aria-labelledby="t-23" hidden><p class="desc-t" id="t-23" tabindex="-1"><span>Audiodescripción</span> Contraportada con logos</p><p class="desc-b">Fondo negro con grandes arcos en las esquinas, como rollos de película: amarillos arriba y azules abajo. En el centro, el mensaje final y los créditos en letras blancas; abajo, en blanco, los logotipos de la Universidad del Valle y de la Universidad Autónoma de Occidente, uao.</p><div class="desc-a"><button type="button" class="say">Escuchar</button><button type="button" class="close">Cerrar</button></div></div></div></div></article>
+    </div>
+  </section>
+
+<style>
+.ctrl{display:none;align-items:center;justify-content:center;gap:10px;padding:8px 12px 18px;flex-wrap:wrap}
+.m-book .ctrl{display:flex}
+.nbtn{min-height:48px;min-width:48px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#fff;font:600 15px/1 CP,Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.nbtn:hover{background:var(--b)}
+.nbtn[aria-disabled=true]{opacity:.35;cursor:not-allowed;background:#111}
+.nbtn svg{width:18px;height:18px}
+#goto{min-height:48px;max-width:min(64vw,340px);padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+#count{font:600 14px CP,Poppins,sans-serif;min-width:5ch;text-align:center}
+@media (max-width:520px){.nbtn .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nbtn{padding:0 14px}#count{display:none}.brand{font-size:14px}.views label{padding:0 11px}}
+.foot{text-align:center;font-size:13px;padding:6px 16px 26px;opacity:.8}
+</style>
+  <nav class="ctrl" aria-label="Pasar páginas">
+    <button type="button" class="nbtn" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Anterior</span></button>
+    <label for="goto" class="sr">Ir a la página</label>
+    <select id="goto"><option value="1">1. Portada</option><option value="2">2. De dónde sale esta guía</option><option value="3">3. Participantes: ceguera y movilidad reducida</option><option value="4">4. Participantes: discapacidad auditiva y comunicación con un dispositivo</option><option value="5">5. Cuatro principios antes de empezar</option><option value="6">6. Cuatro principios (continuación)</option><option value="7">7. Preproducción</option><option value="8">8. Preproducción (continuación)</option><option value="9">9. Rodaje</option><option value="10">10. Rodaje (continuación)</option><option value="11">11. Rodaje (continuación)</option><option value="12">12. Posproducción</option><option value="13">13. Posproducción (continuación)</option><option value="14">14. Versiones accesibles de la obra: audiodescripción</option><option value="15">15. Subtitulado</option><option value="16">16. Antes de estrenar</option><option value="17">17. Exhibición y cineforos</option><option value="18">18. Exhibición y cineforos (continuación)</option><option value="19">19. Exhibición y cineforos (continuación)</option><option value="20">20. Cómo escribir un lineamiento de accesibilidad</option><option value="21">21. Lista rápida para tu próxima producción</option><option value="22">22. Lista rápida (continuación)</option><option value="23">23. Contraportada y créditos</option></select>
+    <span id="count" aria-hidden="true"></span>
+    <button type="button" class="nbtn" id="next"><span class="t">Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+  <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer class="foot">Contenido e ilustraciones: Proyecto Contraplano · Una Cali audiovisual, accesible e incluyente.</footer>
+
+<style>
+/* Vista Libro */
+.m-book .book{display:flex;justify-content:center}
+.m-book .stage{display:grid;grid-template-columns:repeat(var(--cols,1),var(--pw,300px));width:calc(var(--cols,1)*var(--pw,300px));gap:0;perspective:2600px}
+.m-book .page{width:var(--pw,300px);grid-row:1}
+.m-book .page.L::after,.m-book .page.R::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3}
+.m-book .page.L::after{background:linear-gradient(to left,rgba(0,0,0,.22),rgba(0,0,0,0) 7%)}
+.m-book .page.R::after{background:linear-gradient(to right,rgba(0,0,0,.22),rgba(0,0,0,0) 7%)}
+.leaf{position:absolute;top:0;width:var(--pw);aspect-ratio:4/5;transform-style:preserve-3d;z-index:20;pointer-events:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:inline-size;background:#fff;overflow:hidden}
+.face.dark{background:#111}
+.face.back{transform:rotateY(180deg)}
+.face.empty{background:transparent}
+.shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.05),rgba(0,0,0,.35));opacity:0}
+/* Vista Solo texto */
+.m-text .stage{gap:18px}
+.m-text .page{width:min(100%,760px);aspect-ratio:auto;container-type:normal;overflow:visible;background:var(--card);color:var(--ink);box-shadow:none;border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,4vw,36px)}
+.m-text .vis{display:none}
+.m-text .page::before{content:"Página " attr(data-n);display:block;font:600 13px CP,Poppins,sans-serif;color:var(--b);margin-bottom:4px}
+.m-text .sem>:not(.fig):not(.chk){position:static;width:auto;height:auto;margin:0 0 12px;overflow:visible;clip:auto;clip-path:none;white-space:normal}
+.m-text .chk{margin:0 0 12px}
+.m-text .chk li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.m-text .chk input{position:static;transform:none;flex:none;width:30px;height:30px;border:2px solid var(--b);background-color:var(--card)}
+.m-text .chk label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal;cursor:pointer}
+.m-text .sem table{border-collapse:collapse;width:100%;font-size:.92em}
+.m-text .sem th,.m-text .sem td{border:1px solid var(--b);padding:8px 10px;text-align:left;vertical-align:top}
+.m-text .sem thead th{background:var(--b);color:#fff}
+.m-text .sem{font-size:clamp(17px,1.6vw,20px);line-height:1.65}
+.m-text .sem h2{font:700 clamp(26px,3.4vw,36px)/1.1 CP,Poppins,sans-serif;margin-bottom:14px!important}
+.m-text .sem h3{font:700 clamp(20px,2.4vw,24px)/1.2 CP,Poppins,sans-serif;margin-top:8px!important}
+.m-text .sem dt{font-weight:700}.m-text .sem dd{margin:0 0 12px}
+.m-text .ad{position:static;transform:none;width:auto;height:auto;min-height:46px;border-radius:999px;display:inline-flex;gap:10px;padding:4px 16px 4px 4px;margin:4px 0 14px;border-width:3px;background:#111;color:#fff}
+.m-text .ad .ad-i{flex:none;background:var(--y);color:#111;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:14px}
+.m-text .ad .ad-l{position:static;transform:none;opacity:1;background:none;white-space:normal;text-align:left;padding:0;font-size:15px}
+.m-text .ad:hover,.m-text .ad[aria-expanded=true]{transform:none;background:var(--b)}
+.m-text .desc{position:static;margin:0 0 16px;max-height:none;box-shadow:none;background:var(--card);color:var(--ink);border-color:var(--ink)}
+.m-text .desc-a button{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.m-text .desc-a .say{background:var(--y);color:#111}
+</style>
+
+<script>
+{
+const N = 23;
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const pages = [...stage.querySelectorAll('.page')];
+const pg = n => pages[n - 1];
+const $ = id => document.getElementById(id);
+const prevB = $('prev'), nextB = $('next'), sel = $('goto'), count = $('count'), live = $('live');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let mode = 'book', spread = false, cur = 1, busy = false;
+let store = null; try { store = window.localStorage; } catch (e) {}
+
+function views(p) {
+  if (!spread) return [p];
+  if (p === 1) return [null, 1];
+  const L = p % 2 === 0 ? p : p - 1;
+  return [L, L + 1 <= N ? L + 1 : null];
+}
+function shown(v) { return v.filter(Boolean); }
+
+function layout() {
+  if (mode !== 'book') return;
+  const head = document.querySelector('.bar').offsetHeight;
+  const nav = document.querySelector('.ctrl').offsetHeight || 70;
+  const availW = document.querySelector('.book').clientWidth - 24;
+  const availH = window.innerHeight - head - nav - 40;
+  const wasSpread = spread;
+  spread = availW >= 820;
+  const cols = spread ? 2 : 1;
+  let pw = Math.floor(Math.min(availW / cols, Math.max(availH, 360) * 0.8));
+  pw = Math.max(Math.min(pw, availW / cols), 200);
+  root.style.setProperty('--pw', pw + 'px');
+  root.style.setProperty('--cols', cols);
+  if (wasSpread !== spread) render(views(cur));
+}
+
+function place(v) {
+  pages.forEach(p => { p.hidden = true; p.classList.remove('L', 'R'); p.style.gridColumn = ''; });
+  v.forEach((n, i) => {
+    if (!n) return;
+    const p = pg(n);
+    p.hidden = false;
+    p.style.gridColumn = String(i + 1);
+    if (spread) p.classList.add(i === 0 ? 'L' : 'R');
+  });
+}
+
+function render(v) {
+  closeDesc(false);
+  if (mode === 'book') place(v);
+  const s = shown(v);
+  cur = s[0];
+  s.concat([s[0] - 2, s[0] - 1, s[s.length - 1] + 1, s[s.length - 1] + 2]).forEach(n => {
+    const im = n >= 1 && n <= N && pg(n).querySelector('img'); if (im) im.loading = 'eager';
+  });
+  sel.value = String(s[0]);
+  count.textContent = s.length > 1 ? `${s[0]}–${s[1]} / ${N}` : `${s[0]} / ${N}`;
+  const first = s[0] === 1, last = s[s.length - 1] === N;
+  prevB.setAttribute('aria-disabled', first); nextB.setAttribute('aria-disabled', last);
+  prevB.setAttribute('aria-label', first ? 'Página anterior (no hay más)' : 'Página anterior');
+  nextB.setAttribute('aria-label', last ? 'Página siguiente (es la última)' : 'Página siguiente');
+  try { history.replaceState(null, '', '#pagina-' + s[0]); } catch (e) {}
+}
+
+function announce(msg) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
+function describe(v) {
+  const s = shown(v);
+  const t = s.map(n => pg(n).dataset.title).join('; ');
+  return (s.length > 1 ? `Páginas ${s[0]} y ${s[1]} de ${N}. ` : `Página ${s[0]} de ${N}. `) + t + '.';
+}
+
+function face(n, back) {
+  const f = document.createElement('div');
+  f.className = 'face' + (back ? ' back' : '');
+  if (!n) { f.classList.add('empty'); return f; }
+  const src = pg(n);
+  if (src.classList.contains('dark')) f.classList.add('dark');
+  const vis = src.querySelector('.vis').cloneNode(true);
+  vis.querySelector('img').loading = 'eager';
+  f.appendChild(vis);
+  const sh = document.createElement('div'); sh.className = 'shade'; f.appendChild(sh);
+  return f;
+}
+
+function go(target, dir) {
+  if (busy || mode !== 'book') return;
+  target = Math.min(Math.max(target, 1), N);
+  const from = views(cur), to = views(target);
+  if (shown(from)[0] === shown(to)[0]) return;
+  stopSpeech();
+  if (!dir) dir = shown(to)[0] > shown(from)[0] ? 1 : -1;
+  const done = () => { busy = false; render(to); announce(describe(to)); };
+  if (reduce.matches || typeof Element.prototype.animate !== 'function') { render(to); announce(describe(to)); return; }
+  busy = true; closeDesc(false);
+  const pw = parseFloat(getComputedStyle(root).getPropertyValue('--pw'));
+  const leaf = document.createElement('div'); leaf.className = 'leaf'; leaf.setAttribute('aria-hidden', 'true');
+  let frames, front, back, opts = { duration: 760, easing: 'cubic-bezier(.45,.05,.3,1)' };
+  if (spread) {
+    if (dir > 0) {
+      place([from[0], to[1]]);
+      front = face(from[1], false); back = face(to[0], true);
+      leaf.style.left = pw + 'px'; leaf.style.transformOrigin = 'left center';
+      frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+    } else {
+      place([to[0], from[1]]);
+      front = face(from[0], false); back = face(to[1], true);
+      leaf.style.left = '0px'; leaf.style.transformOrigin = 'right center';
+      frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }];
+    }
+    leaf.append(front, back);
+  } else {
+    leaf.style.left = '0px'; leaf.style.transformOrigin = 'left center';
+    opts.duration = 560;
+    if (dir > 0) {
+      place(to); front = face(from[0], false);
+      frames = [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-92deg)', opacity: .6 }];
+    } else {
+      place(from); front = face(to[0], false);
+      frames = [{ transform: 'rotateY(-92deg)', opacity: .6 }, { transform: 'rotateY(0deg)', opacity: 1 }];
+    }
+    leaf.append(front);
+  }
+  stage.appendChild(leaf);
+  const shF = front.querySelector('.shade'), shB = back && back.querySelector('.shade');
+  if (shF) shF.animate(dir > 0 || spread ? [{ opacity: 0 }, { opacity: .55 }] : [{ opacity: .55 }, { opacity: 0 }], opts);
+  if (shB) shB.animate([{ opacity: .55 }, { opacity: 0 }], opts);
+  const a = leaf.animate(frames, opts);
+  a.onfinish = () => { leaf.remove(); done(); };
+  a.oncancel = () => { leaf.remove(); done(); };
+}
+function next() { const s = shown(views(cur)); if (s[s.length - 1] < N) go(s[s.length - 1] + 1, 1); }
+function prev() { const s = shown(views(cur)); if (s[0] > 1) go(s[0] - 1, -1); }
+
+prevB.addEventListener('click', prev);
+nextB.addEventListener('click', next);
+sel.addEventListener('change', () => go(+sel.value));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openDesc) { closeDesc(true); return; }
+  if (mode !== 'book' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target;
+  if (t.matches && t.matches('input,select,textarea,[contenteditable]')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+});
+
+let sx = null, sy = 0;
+stage.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || e.target.closest('button,.desc,input')) { sx = null; return; }
+  sx = e.clientX; sy = e.clientY;
+});
+stage.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) dx < 0 ? next() : prev();
+});
+
+/* Audiodescripciones */
+let openDesc = null;
+function closeDesc(refocus) {
+  if (!openDesc) return;
+  const d = openDesc, b = document.querySelector(`[aria-controls="${d.id}"]`);
+  d.hidden = true; b.setAttribute('aria-expanded', 'false'); openDesc = null;
+  const say = d.querySelector('.say'); if (say.getAttribute('aria-pressed') === 'true') stopSpeech();
+  if (refocus) b.focus();
+}
+document.addEventListener('click', e => {
+  const ad = e.target.closest('.ad');
+  if (ad) {
+    const d = $(ad.getAttribute('aria-controls'));
+    if (openDesc === d) { closeDesc(true); return; }
+    closeDesc(false);
+    d.hidden = false; ad.setAttribute('aria-expanded', 'true'); openDesc = d;
+    d.querySelector('.desc-t').focus();
+    return;
+  }
+  const c = e.target.closest('.desc .close');
+  if (c) { closeDesc(true); return; }
+  const s = e.target.closest('.desc .say');
+  if (s) {
+    if (s.getAttribute('aria-pressed') === 'true') { stopSpeech(); return; }
+    const d = s.closest('.desc');
+    speak(d.querySelector('.desc-b').textContent, s, 'Escuchar', 'Detener');
+  }
+});
+
+/* Lista rápida: casillas que se recuerdan en este navegador */
+document.querySelectorAll('.chk input').forEach(c => {
+  try { c.checked = store && store.getItem('cartilla2-' + c.id) === '1'; } catch (e) {}
+  c.addEventListener('change', () => {
+    try { store && store.setItem('cartilla2-' + c.id, c.checked ? '1' : '0'); } catch (e) {}
+  });
+});
+
+/* Lectura en voz alta */
+const listen = $('listen'), listenL = $('listen-l');
+let speakingBtn = null, speakingLabels = null;
+function setPressed(btn, on, labels) {
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', on);
+  const l = btn === listen ? listenL : btn;
+  l.textContent = on ? labels[1] : labels[0];
+}
+function stopSpeech() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (speakingBtn) setPressed(speakingBtn, false, speakingLabels);
+  speakingBtn = null;
+}
+function speak(text, btn, off, on) {
+  if (!('speechSynthesis' in window)) { announce('Este navegador no permite la lectura en voz alta.'); return; }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-CO'; u.rate = 0.95;
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find(x => /es[-_](CO|MX|US|419)/i.test(x.lang)) || vs.find(x => /^es/i.test(x.lang));
+  if (v) u.voice = v;
+  speakingBtn = btn; speakingLabels = [off, on];
+  setPressed(btn, true, speakingLabels);
+  u.onend = u.onerror = () => { if (speakingBtn === btn) { setPressed(btn, false, speakingLabels); speakingBtn = null; } };
+  speechSynthesis.speak(u);
+}
+function pageText(n) {
+  const out = [`Página ${n}.`];
+  pg(n).querySelectorAll('.sem > *').forEach(el => {
+    if (el.classList.contains('fig')) out.push('Ilustración: ' + el.querySelector('.desc-b').textContent);
+    else if (el.classList.contains('chk')) el.querySelectorAll('li').forEach(li => out.push((li.querySelector('input').checked ? 'Marcada: ' : 'Casilla: ') + li.textContent.trim()));
+    else out.push(el.textContent.replace(/\s+/g, ' ').trim());
+  });
+  return out.join(' ');
+}
+listen.addEventListener('click', () => {
+  if (listen.getAttribute('aria-pressed') === 'true') { stopSpeech(); return; }
+  let ns;
+  if (mode === 'book') ns = shown(views(cur));
+  else {
+    const mid = window.innerHeight / 2;
+    const vis = pages.filter(p => { const r = p.getBoundingClientRect(); return r.bottom > 80 && r.top < window.innerHeight; });
+    vis.sort((a, b) => Math.abs((a.getBoundingClientRect().top + a.getBoundingClientRect().bottom) / 2 - mid) - Math.abs((b.getBoundingClientRect().top + b.getBoundingClientRect().bottom) / 2 - mid));
+    ns = vis.length ? [+vis[0].dataset.n] : [1];
+  }
+  speak(ns.map(pageText).join(' '), listen, 'Escuchar página', 'Detener lectura');
+});
+
+/* Vistas */
+function setMode(m, focusMain) {
+  stopSpeech(); closeDesc(false);
+  const keep = cur;
+  mode = m;
+  root.classList.remove('m-book', 'm-cont', 'm-text');
+  root.classList.add('m-' + m);
+  try { store && store.setItem('cartilla2-vista', m); } catch (e) {}
+  document.querySelectorAll('.leaf').forEach(l => l.remove()); busy = false;
+  if (m === 'book') { spread = null; layout(); render(views(keep)); }
+  else {
+    pages.forEach(p => { p.hidden = false; p.classList.remove('L', 'R'); p.style.gridColumn = ''; });
+    if (focusMain) requestAnimationFrame(() => pg(keep).scrollIntoView({ block: 'start' }));
+  }
+  if (focusMain) announce(m === 'book' ? 'Vista libro. ' + describe(views(cur)) : m === 'cont' ? 'Vista continua: todas las páginas, una tras otra.' : 'Vista solo texto: contenido adaptable, sin ilustraciones; cada imagen conserva su audiodescripción.');
+}
+document.querySelectorAll('input[name=view]').forEach(r => r.addEventListener('change', () => setMode(r.value, true)));
+
+function fromHash() { const m = /^#pagina-(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1], 1), N) : null; }
+window.addEventListener('hashchange', () => { const h = fromHash(); if (h) { if (mode === 'book') { window.scrollTo(0, 0); go(h); } else pg(h).scrollIntoView(); } });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+
+let saved = null; try { saved = store && store.getItem('cartilla2-vista'); } catch (e) {}
+if (!['book', 'cont', 'text'].includes(saved)) saved = 'book';
+document.getElementById('v-' + saved).checked = true;
+cur = fromHash() || 1;
+setMode(saved, false);
+if (saved !== 'book' && fromHash()) pg(cur).scrollIntoView(); else window.scrollTo(0, 0);
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
